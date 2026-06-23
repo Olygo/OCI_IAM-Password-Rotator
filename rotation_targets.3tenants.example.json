@@ -1,0 +1,64 @@
+{
+  "defaults": {
+    "apply": true,
+    "rotation_hours": 10,
+    "password_length": 40,
+    "vault_file": "/home/opc/oci-pwd-rotator/vault.json",
+    "public_key_file": "/home/opc/oci-pwd-rotator/public.pem",
+    "state_file": "/home/opc/oci-pwd-rotator/state.json",
+    "log_file": "/home/opc/oci-pwd-rotator/rotator.jsonl",
+    "report_file": "/home/opc/oci-pwd-rotator/password_rotations.csv",
+    "request_timeout_seconds": 45
+  },
+  "tenants": [
+    {
+      "name": "TenantA",
+      "auth": "cf",
+      "config_file": "/home/opc/OCI_Config/TenantA/config",
+      "profile": "DEFAULT",
+      "targets": [
+        {
+          "label": "tenant-a-admin",
+          "domain_url": "https://idcs-tenant-a.identity.oraclecloud.com:443",
+          "domain_name": "Default",
+          "user_id": "ocid1.user.oc1..tenantAuser1"
+        },
+        {
+          "label": "tenant-a-ops",
+          "domain_url": "https://idcs-tenant-a.identity.oraclecloud.com:443",
+          "domain_name": "Default",
+          "user_id": "ocid1.user.oc1..tenantAuser2"
+        }
+      ]
+    },
+    {
+      "name": "TenantB",
+      "auth": "cf",
+      "config_file": "/home/opc/OCI_Config/TenantB/config",
+      "profile": "ROTATOR",
+      "targets": [
+        {
+          "label": "tenant-b-breakglass",
+          "domain_url": "https://idcs-tenant-b.identity.oraclecloud.com:443",
+          "domain_name": "Default",
+          "user_id": "ocid1.user.oc1..tenantBuser1"
+        }
+      ]
+    },
+    {
+      "name": "TenantC",
+      "auth": "ip",
+      "profile": "DEFAULT",
+      "targets": [
+        {
+          "label": "tenant-c-local-admin",
+          "domain_url": "https://idcs-tenant-c.identity.oraclecloud.com:443",
+          "domain_name": "Default",
+          "user_id": "ocid1.user.oc1..tenantCuser1",
+          "rotation_hours": 8,
+          "force": false
+        }
+      ]
+    }
+  ]
+}
